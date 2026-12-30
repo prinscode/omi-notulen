@@ -1,0 +1,21 @@
+[Unit]
+Description=Omi Notulen private transcription
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/omi-notulen/server
+ExecStart=/opt/omi-notulen/server/.venv/bin/python -u service.py
+Restart=on-failure
+UMask=0077
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=1
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/omi-notulen/server/data
+Nice=5
+MemoryMax=3600M
+
+[Install]
+WantedBy=multi-user.target
